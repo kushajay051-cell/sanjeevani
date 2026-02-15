@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sanjeevani – Lab Tests</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --green:#1f7a5c;
+  --green2:#2fb48f;
+  --danger:#ff5a5a;
+  --radius:20px;
+  --text:#0f3d2e;
+  --muted:#5f8f7f;
+}
+
+*{box-sizing:border-box;font-family:Segoe UI,system-ui,sans-serif}
+
+body{
+  margin:0;
+  background:linear-gradient(180deg,#eef9f4,#f4fbf8);
+  color:var(--text);
+}
+
+/* ===== NAVBAR ===== */
+.navbar{
+  background:#fff;
+  padding:12px 20px;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+.logo{
+  font-weight:900;
+  font-size:22px;
+  color:var(--green);
+}
+
+.search{flex:1;}
+.search input{
+  width:100%;
+  padding:10px 16px;
+  border-radius:999px;
+  border:1px solid #cfe6dd;
+  outline:none;
+}
+
+.nav-links{
+  display:flex;
+  gap:14px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:#2c6b57;
+  font-weight:700;
+  font-size:14px;
+}
+
+.nav-links a.active{
+  color:var(--green);
+  border-bottom:3px solid var(--green2);
+  padding-bottom:4px;
+}
+
+.cart{
+  position:relative;
+  cursor:pointer;
+  background:#e9f7f1;
+  padding:8px 14px;
+  border-radius:999px;
+  font-weight:900;
+}
+
+.cart-badge{
+  position:absolute;
+  top:-6px;
+  right:-10px;
+  background:var(--danger);
+  color:#fff;
+  border-radius:999px;
+  padding:2px 7px;
+  font-size:12px;
+}
+
+/* ===== PAGE ===== */
+.container{
+  max-width:1100px;
+  margin:30px auto;
+  padding:0 16px;
+}
+
+.subtitle{
+  color:var(--muted);
+  margin-bottom:30px;
+}
+
+/* SINGLE ROW CARD */
+.card{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  background:#fff;
+  border-radius:var(--radius);
+  padding:20px;
+  margin-bottom:20px;
+  box-shadow:0 6px 18px rgba(0,0,0,.08);
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 10px 25px rgba(0,0,0,.12);
+}
+
+.card img{
+  width:90px;
+  height:90px;
+  object-fit:contain;
+}
+
+.details{flex:1;}
+
+.test-name{
+  font-weight:900;
+  font-size:18px;
+}
+
+.need{
+  color:#2fb48f;
+  font-weight:700;
+  font-size:14px;
+  margin:4px 0;
+}
+
+.desc{
+  font-size:14px;
+  color:var(--muted);
+}
+
+.price{
+  font-weight:900;
+  color:var(--green);
+  margin-top:8px;
+}
+
+.buy-btn{
+  background:var(--green2);
+  border:none;
+  padding:8px 14px;
+  border-radius:10px;
+  font-weight:900;
+  color:white;
+  cursor:pointer;
+}
+.buy-btn:hover{
+  background:var(--green);
+}
+
+/* ===== FOOTER ===== */
+.footer{
+  background:#0f3d2e;
+  color:white;
+  padding:50px 20px 20px;
+  margin-top:60px;
+}
+
+.footer-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:30px;
+}
+
+.footer-col h3,
+.footer-col h4{
+  margin-bottom:14px;
+}
+
+.footer-col a{
+  display:block;
+  color:#d6f5ea;
+  text-decoration:none;
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.footer-col a:hover{
+  color:#00e676;
+}
+
+.footer-bottom{
+  text-align:center;
+  margin-top:40px;
+  border-top:1px solid rgba(255,255,255,.2);
+  padding-top:14px;
+  font-size:14px;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<div class="navbar">
+  <div class="logo">🌿 SANJEEVANI</div>
+
+  <div class="search">
+    <input id="searchInput" placeholder="Search lab tests..." oninput="renderTests()">
+  </div>
+
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="medicine.html">Medicines</a>
+    <a class="active" href="labtest.html">Lab Tests</a>
+    <a href="appointments.html">Appointments</a>
+    <a href="supp.html">Supplements</a>
+    <a href="reports.html">Reports</a>
+  </div>
+
+  <div class="cart" onclick="goCart()">
+    🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+  </div>
+</div>
+
+<!-- ===== CONTENT ===== -->
+<div class="container">
+  <h1>All Lab Tests</h1>
+  <div class="subtitle">Book reliable diagnostic tests easily</div>
+  <div id="testsContainer"></div>
+</div>
+
+<script>
+
+const tests = [
+{name:"Complete Blood Count (CBC)", need:"Detect anemia & infection", desc:"Checks RBC, WBC & platelets.", image:"https://cdn-icons-png.flaticon.com/512/2966/2966484.png"},
+{name:"Blood Sugar Fasting", need:"Diabetes diagnosis", desc:"Measures fasting glucose level.", image:"https://cdn-icons-png.flaticon.com/512/2785/2785482.png"},
+{name:"Lipid Profile", need:"Heart health check", desc:"Checks cholesterol levels.", image:"https://cdn-icons-png.flaticon.com/512/1048/1048940.png"},
+{name:"Thyroid Profile", need:"Hormone imbalance", desc:"Measures T3, T4 & TSH.", image:"https://cdn-icons-png.flaticon.com/512/3050/3050525.png"},
+{name:"Vitamin D Test", need:"Bone strength", desc:"Checks Vitamin D level.", image:"https://cdn-icons-png.flaticon.com/512/4320/4320337.png"},
+{name:"Kidney Function Test", need:"Kidney health", desc:"Checks creatinine & urea.", image:"https://cdn-icons-png.flaticon.com/512/822/822143.png"},
+{name:"Liver Function Test", need:"Liver damage detection", desc:"Measures liver enzymes.", image:"https://cdn-icons-png.flaticon.com/512/3004/3004458.png"},
+{name:"HbA1c", need:"Diabetes monitoring", desc:"Average sugar of last 3 months.", image:"https://cdn-icons-png.flaticon.com/512/2913/2913465.png"},
+{name:"CRP Test", need:"Inflammation detection", desc:"Measures inflammation level.", image:"https://cdn-icons-png.flaticon.com/512/4320/4320337.png"},
+{name:"Dengue NS1", need:"Dengue diagnosis", desc:"Early dengue detection.", image:"https://cdn-icons-png.flaticon.com/512/2966/2966484.png"}
+];
+
+let cart = JSON.parse(localStorage.getItem("sanjeevni_cart")) || {};
+
+function saveCart(){ localStorage.setItem("sanjeevni_cart", JSON.stringify(cart)); }
+
+function updateCartCount(){
+  let total=0;
+  for(let k in cart) total+=cart[k].qty;
+  document.getElementById("cartCount").innerText=total;
+}
+
+function buyNow(i){
+  cart={};
+  cart["test-"+i]={name:tests[i].name,price:500+(i*25),qty:1};
+  saveCart();
+  window.location.href="billing.html";
+}
+
+function goCart(){ window.location.href="billing.html"; }
+
+function renderTests(){
+  const container=document.getElementById("testsContainer");
+  const q=document.getElementById("searchInput").value.toLowerCase();
+  container.innerHTML="";
+  tests.forEach((t,i)=>{
+    if(q && !t.name.toLowerCase().includes(q)) return;
+    const price=500+(i*25);
+    container.innerHTML+=`
+    <div class="card">
+      <img src="${t.image}">
+      <div class="details">
+        <div class="test-name">${t.name}</div>
+        <div class="need">Need: ${t.need}</div>
+        <div class="desc">${t.desc}</div>
+        <div class="price">₹${price}</div>
+      </div>
+      <button class="buy-btn" onclick="buyNow(${i})">Buy Now</button>
+    </div>`;
+  });
+}
+
+renderTests();
+updateCartCount();
+
+</script>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-col">
+      <h3>🌿 SANJEEVANI</h3>
+      <p>Your trusted healthcare partner.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="index.html">Home</a>
+      <a href="medicine.html">Medicines</a>
+      <a href="labtest.html">Lab Tests</a>
+      <a href="appointments.html">Appointments</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>📞 1800-123-4567</p>
+      <p>✉ support@sanjeevani.com</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    © 2026 Sanjeevani Healthcare | All Rights Reserved
+  </div>
+</footer>
+
+</body>
+</html>
